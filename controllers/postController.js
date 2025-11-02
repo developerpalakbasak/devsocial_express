@@ -117,7 +117,6 @@ export const myTimeline = catchAsyncErrors(async (req, res, next) => {
     .populate("author", "fullName username profilePicture")
     .lean();
 
-  // console.log(posts);
   res.status(200).json({
     success: true,
     message: "Timeline Posts",
@@ -142,7 +141,6 @@ export const postsUsingUsername = catchAsyncErrors(async (req, res, next) => {
     .populate("author", "fullName username profilePicture")
     .lean();
 
-  // console.log(posts);
   res.status(200).json({
     success: true,
     message: "Posts using username",

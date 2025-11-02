@@ -94,13 +94,8 @@ export const notificationToPost = catchAsyncErrors(async (req, res) => {
 
     const { id } = req.query;
 
-  // console.log(id)
-  console.log(req.user._id.toString())
 
   const noti = await Notification.findById(id)
-
-  console.log(noti.receiver.toString())
-  console.log(noti)
 
   // await Notification.updateMany({ receiver: req.user._id, isRead: false }, { isRead: true });
 

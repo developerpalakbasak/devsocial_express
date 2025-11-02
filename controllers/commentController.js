@@ -40,7 +40,6 @@ export const addComment = catchAsyncErrors(async (req, res, next) => {
     });
   }
 
-  // console.log(post.author)
   await createNotification({
     type: "comment",
     senderId: user._id,
@@ -162,17 +161,12 @@ export const getRepliesForComment = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHandler("Invalid comment ID", 400));
   }
 
-  // console.log(page)
-  // console.log(limit)
-
   const replies = await Comment.find({ parentComment: parentCommentId })
     .sort({ createdAt: -1 }) // oldest first (you can use -1 for newest first)
     .skip(page * limit)
     .limit(parseInt(limit))
     .populate("author", "username fullName profilePicture")
     .lean();
-
-  // console.log(replies)
 
   const totalReplies = await Comment.countDocuments({
     parentComment: parentCommentId,

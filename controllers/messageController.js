@@ -12,8 +12,6 @@ export const getMessages = catchAsyncErrors(async (req, res, next) => {
   const skip = (page - 1) * limit;
 
   const conversation = await Conversation.findById(convId);
-  
-  // console.log(conversation)
 
   if(!conversation){
      return next(new ErrorHandler("Bad Request", 400));
@@ -43,8 +41,6 @@ const isOwnMessage = conversation?.members.some(
     .skip(skip)
     .limit(limit);
 
-  // console.log(req.user.id)
-
   // Return post if no notification query
   return res.status(200).json({
     success: true,
@@ -63,8 +59,6 @@ export const sendMessage = catchAsyncErrors(async (req, res, next) => {
 
   if (!text && id && user._id) {
     // Check if conversation already exists
-
-    console.log("if block");
 
     let conversation = await Conversation.findOne({
       members: { $all: [user._id, id], $size: 2 },
@@ -117,8 +111,6 @@ export const sendMessage = catchAsyncErrors(async (req, res, next) => {
 
   io.to(conversation._id.toString()).emit("receive-message", messageToEmit);
 
-  console.log("after send socket io");
-
   return res.status(201).json({
     success: true,
     message,
@@ -153,9 +145,6 @@ export const markAsRead = catchAsyncErrors(async (req, res, next) => {
   const { conversationId, messageId } = req.query;
 
   const message = await Message.findById(messageId);
-
-  // console.log(conversationId);
-  // console.log(message);
 
   if (
     message.receiver.toString() == req.user._id.toString() &&

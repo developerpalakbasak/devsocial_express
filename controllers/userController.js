@@ -44,7 +44,6 @@ export const loginUser = catchAsyncErrors(async (req, res, next) => {
     return next(new ErrorHandler("Email or password is invalid", 400));
   }
 
-  // console.log(isPasswordMatched)
   sendToken(user, 200, res);
 });
 
@@ -318,13 +317,9 @@ export const updateUserInfo = catchAsyncErrors(async (req, res, next) => {
   const userId = req.user._id;
   const user = await User.findById(userId);
 
-  // console.log(user)
 
   const { fullName, username, bio, location } = req.body;
   let hasChanged = false;
-
-  console.log("from frontend", fullName, username, bio, location)
-  console.log("from loggedinuser", user.fullName, user.username, user.bio, user.location)
 
   if (fullName !== user.fullName) {
     user.fullName = fullName;
@@ -353,9 +348,8 @@ export const updateUserInfo = catchAsyncErrors(async (req, res, next) => {
 
     await user.save();
 
-    console.log("saved")
   } catch (error) {
-    console.log(error)
+    next()
   }
 
   res.status(200).json({
@@ -385,12 +379,12 @@ export const deleteUser = catchAsyncErrors(async (req, res, next) => {
   await user.deleteOne();
 
   res
-  .clearCookie("access_token")
-  .clearCookie("refresh_token")
-  .json({
-    success: true,
-    message: "Account deleted successfully",
-  });
+    .clearCookie("access_token")
+    .clearCookie("refresh_token")
+    .json({
+      success: true,
+      message: "Account deleted successfully",
+    });
 });
 
 // Search user
@@ -467,8 +461,6 @@ export const resetPassword = catchAsyncErrors(async (req, res, next) => {
     .createHash("sha256")
     .update(req.params.token)
     .digest("hex");
-
-  console.log(req.params.token)
 
   const user = await User.findOne({
     resetPasswordToken,

@@ -11,8 +11,6 @@ export const addOrRemoveLike = catchAsyncErrors(async (req, res, next) => {
   const { user } = req;
   const postId = req.query.id;
 
-  // console.log(postId)
-
   // Validate post ID
   if (!mongoose.Types.ObjectId.isValid(postId)) {
     return next(new ErrorHandler("Invalid post ID", 400));
@@ -45,7 +43,6 @@ export const addOrRemoveLike = catchAsyncErrors(async (req, res, next) => {
   post.likes.push(user._id);
   await post.save();
 
-  // console.log(post.author)
   await createNotification({
      type: "like",
     senderId: user._id,
